@@ -623,7 +623,7 @@ namespace Photoroom
         /// Additional product images showing different angles or details of the same item. These help the model better understand the product and generate more accurate results.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("virtualModel.additionalProductImages")]
-        public byte[]? VirtualModelAdditionalProductImages { get; set; }
+        public global::System.Collections.Generic.IList<byte[]>? VirtualModelAdditionalProductImages { get; set; }
 
         /// <summary>
         /// Must be set to `ai.auto` to enable virtual model generation.
@@ -1147,7 +1147,7 @@ namespace Photoroom
             string? upscaleDownscaleIfNeeded,
             string? upscaleMode,
             string? verticalAlignment,
-            byte[]? virtualModelAdditionalProductImages,
+            global::System.Collections.Generic.IList<byte[]>? virtualModelAdditionalProductImages,
             string? virtualModelMode,
             object? virtualModelModel,
             string? virtualModelPose,

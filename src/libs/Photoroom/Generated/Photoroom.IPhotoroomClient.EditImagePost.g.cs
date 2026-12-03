@@ -672,7 +672,7 @@ namespace Photoroom
             string? upscaleDownscaleIfNeeded = default,
             string? upscaleMode = default,
             string? verticalAlignment = default,
-            byte[]? virtualModelAdditionalProductImages = default,
+            global::System.Collections.Generic.IList<byte[]>? virtualModelAdditionalProductImages = default,
             string? virtualModelMode = default,
             object? virtualModelModel = default,
             string? virtualModelPose = default,

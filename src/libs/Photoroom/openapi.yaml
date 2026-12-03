@@ -2779,7 +2779,11 @@
                   },
                   "virtualModel.additionalProductImages": {
                     "type": "array",
-                    "description": "Additional product images showing different angles or details of the same item. These help the model better understand the product and generate more accurate results."
+                    "description": "Additional product images showing different angles or details of the same item. These help the model better understand the product and generate more accurate results.",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
                   },
                   "virtualModel.mode": {
                     "type": "string",

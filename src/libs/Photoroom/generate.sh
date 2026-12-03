@@ -43,8 +43,19 @@ jq '
         }
       else . end
     ) else . end)
+  | .paths["/v2/edit"].post.requestBody.content["multipart/form-data"].schema.properties["virtualModel.additionalProductImages"] |= (
+      . + { "items": { "type": "string", "format": "binary" } }
+    )
 ' openapi.yaml > openapi.fixed.yaml
 mv openapi.fixed.yaml openapi.yaml
+
+# The POST form above declares virtualModel.additionalProductImages as an array with no items, which
+# generated as byte[] and was sent with ToString() (the literal text System.Byte[]). They are image
+# files, so the items are declared as binary parts; fail loudly if the patch stops applying.
+if [ "$(jq -r '.paths["/v2/edit"].post.requestBody.content["multipart/form-data"].schema.properties["virtualModel.additionalProductImages"].items.format // empty' openapi.yaml)" != "binary" ]; then
+  echo "error: could not declare virtualModel.additionalProductImages items as binary on POST /v2/edit" >&2
+  exit 1
+fi
 
 # Auth: x-api-key header. --base-url injects server URL (missing from spec).
 autosdk generate openapi.yaml \

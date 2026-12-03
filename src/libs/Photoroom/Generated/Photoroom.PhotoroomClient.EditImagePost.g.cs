@@ -982,9 +982,19 @@ namespace Photoroom
                             if (request.VirtualModelAdditionalProductImages != default)
                             {
 
-                                __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.VirtualModelAdditionalProductImages.ToString() ?? string.Empty),
-                                    name: "\"virtualModel.additionalProductImages\"");
+                                for (var __iVirtualModelAdditionalProductImages = 0; __iVirtualModelAdditionalProductImages < request.VirtualModelAdditionalProductImages.Count; __iVirtualModelAdditionalProductImages++)
+                                {
+                                    var __contentVirtualModelAdditionalProductImages = new global::System.Net.Http.ByteArrayContent(request.VirtualModelAdditionalProductImages[__iVirtualModelAdditionalProductImages]);
+                                __contentVirtualModelAdditionalProductImages.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
+                                    __httpRequestContent.Add(
+                                        content: __contentVirtualModelAdditionalProductImages,
+                                        name: "\"virtualModel.additionalProductImages\"",
+                                        fileName: $"\"file{__iVirtualModelAdditionalProductImages}.bin\"");
+                                    if (__contentVirtualModelAdditionalProductImages.Headers.ContentDisposition != null)
+                                    {
+                                        __contentVirtualModelAdditionalProductImages.Headers.ContentDisposition.FileNameStar = null;
+                                    }
+                                }
 
                             }
                             if (request.VirtualModelMode != default)
@@ -2285,9 +2295,19 @@ namespace Photoroom
                             if (request.VirtualModelAdditionalProductImages != default)
                             {
 
-                                __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.VirtualModelAdditionalProductImages.ToString() ?? string.Empty),
-                                    name: "\"virtualModel.additionalProductImages\"");
+                                for (var __iVirtualModelAdditionalProductImages = 0; __iVirtualModelAdditionalProductImages < request.VirtualModelAdditionalProductImages.Count; __iVirtualModelAdditionalProductImages++)
+                                {
+                                    var __contentVirtualModelAdditionalProductImages = new global::System.Net.Http.ByteArrayContent(request.VirtualModelAdditionalProductImages[__iVirtualModelAdditionalProductImages]);
+                                __contentVirtualModelAdditionalProductImages.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
+                                    __httpRequestContent.Add(
+                                        content: __contentVirtualModelAdditionalProductImages,
+                                        name: "\"virtualModel.additionalProductImages\"",
+                                        fileName: $"\"file{__iVirtualModelAdditionalProductImages}.bin\"");
+                                    if (__contentVirtualModelAdditionalProductImages.Headers.ContentDisposition != null)
+                                    {
+                                        __contentVirtualModelAdditionalProductImages.Headers.ContentDisposition.FileNameStar = null;
+                                    }
+                                }
 
                             }
                             if (request.VirtualModelMode != default)
@@ -3591,9 +3611,19 @@ namespace Photoroom
                             if (request.VirtualModelAdditionalProductImages != default)
                             {
 
-                                __httpRequestContent.Add(
-                                    content: new global::System.Net.Http.StringContent(request.VirtualModelAdditionalProductImages.ToString() ?? string.Empty),
-                                    name: "\"virtualModel.additionalProductImages\"");
+                                for (var __iVirtualModelAdditionalProductImages = 0; __iVirtualModelAdditionalProductImages < request.VirtualModelAdditionalProductImages.Count; __iVirtualModelAdditionalProductImages++)
+                                {
+                                    var __contentVirtualModelAdditionalProductImages = new global::System.Net.Http.ByteArrayContent(request.VirtualModelAdditionalProductImages[__iVirtualModelAdditionalProductImages]);
+                                __contentVirtualModelAdditionalProductImages.Headers.ContentType = new global::System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
+                                    __httpRequestContent.Add(
+                                        content: __contentVirtualModelAdditionalProductImages,
+                                        name: "\"virtualModel.additionalProductImages\"",
+                                        fileName: $"\"file{__iVirtualModelAdditionalProductImages}.bin\"");
+                                    if (__contentVirtualModelAdditionalProductImages.Headers.ContentDisposition != null)
+                                    {
+                                        __contentVirtualModelAdditionalProductImages.Headers.ContentDisposition.FileNameStar = null;
+                                    }
+                                }
 
                             }
                             if (request.VirtualModelMode != default)
@@ -4547,7 +4577,7 @@ namespace Photoroom
             string? upscaleDownscaleIfNeeded = default,
             string? upscaleMode = default,
             string? verticalAlignment = default,
-            byte[]? virtualModelAdditionalProductImages = default,
+            global::System.Collections.Generic.IList<byte[]>? virtualModelAdditionalProductImages = default,
             string? virtualModelMode = default,
             object? virtualModelModel = default,
             string? virtualModelPose = default,
