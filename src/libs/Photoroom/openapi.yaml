@@ -2369,6 +2369,12 @@
                   "description": "`signed`: the output image carries a C2PA Content Credential signed by Photoroom. `not-needed`: the request did not need one, so the image is not signed. `failed`: the request needed one but the image could not be signed (signing unavailable, or the image is too large), so the image is returned unsigned."
                 }
               },
+              "pr-content-credentials-watermark-result": {
+                "schema": {
+                  "summary": "Whether the output image carries an invisible watermark",
+                  "description": "`watermarked`: the output image carries an invisible watermark. `not-needed`: no operation in the request needs one. `failed`: the request needed one but the image could not be watermarked (transparent pixels, an AVIF, HEIC or TIFF output, an unreadable output, the watermark service was unavailable, or the image could not be signed). Whether it still carries a C2PA Content Credential is in `pr-content-credentials-result`."
+                }
+              },
               "pr-content-credentials-action": {
                 "schema": {
                   "summary": "The action a C2PA Content Credential for the output image records",
@@ -2855,6 +2861,12 @@
                 "schema": {
                   "summary": "Whether the output image carries a C2PA Content Credential",
                   "description": "`signed`: the output image carries a C2PA Content Credential signed by Photoroom. `not-needed`: the request did not need one, so the image is not signed. `failed`: the request needed one but the image could not be signed (signing unavailable, or the image is too large), so the image is returned unsigned."
+                }
+              },
+              "pr-content-credentials-watermark-result": {
+                "schema": {
+                  "summary": "Whether the output image carries an invisible watermark",
+                  "description": "`watermarked`: the output image carries an invisible watermark. `not-needed`: no operation in the request needs one. `failed`: the request needed one but the image could not be watermarked (transparent pixels, an AVIF, HEIC or TIFF output, an unreadable output, the watermark service was unavailable, or the image could not be signed). Whether it still carries a C2PA Content Credential is in `pr-content-credentials-result`."
                 }
               },
               "pr-content-credentials-action": {
